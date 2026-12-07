@@ -95,8 +95,8 @@ plt.show()
 # Which months, if any, did other customer segments surpass Corporate in total revenue?
 monthly_segments = (df.groupby(["month", "customer_segment"])["revenue"].sum().reset_index())
 print(monthly_segments)
-print(f"February Revenue: ${df[(df['customer_segment'] == 'Consumer') & (df['order_date'].dt.month == 2)]['revenue'].sum():,.2f}")
-print(f"March Revenue: ${df[(df['customer_segment'] == 'Consumer') & (df['order_date'].dt.month == 3)]['revenue'].sum():,.2f}")
+print(f"Consumer February Revenue: ${df[(df['customer_segment'] == 'Consumer') & (df['order_date'].dt.month == 2)]['revenue'].sum():,.2f}")
+print(f"Corporate February Revenue: ${df[(df['customer_segment'] == 'Corporate') & (df['order_date'].dt.month == 2)]['revenue'].sum():,.2f}")
 
 plt.figure(figsize=(10, 5))
 sns.lineplot(data=monthly_segments,x="month", y="revenue", hue="customer_segment", palette=["#006747", "#CFC493", "#000000"], marker="o", linewidth=2.5)
@@ -107,7 +107,7 @@ plt.legend(title="Customer Segment")
 plt.tight_layout()
 plt.savefig("data/monthly_revenues.png", dpi=150, bbox_inches="tight")
 plt.show()
-# The Consumer segment ($65,128.45) had more total revenue than the Corporate segment ($51,710.42) only for the month of February.
+# The Consumer segment ($65,128.45) had more total revenue than the Corporate segment ($58,621.53) only for the month of February.
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # Which customer segment generates the highest overall revenue across product categories?
