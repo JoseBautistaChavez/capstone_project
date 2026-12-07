@@ -4,11 +4,11 @@ Author: Jose Bautista-Chavez
 Date:   12/6/2026
 
 Business Questions:
-  1. Which region generates the highest sales revenue?
+  1. Which region generates the highest sales?
   2. Which months, if any, did other customer segments surpass Corporate in total revenue?
   3. Which customer segment generates the highest overall revenue among product categories?
 
-AI Disclosure: AI was used to figure out how to add number labels to bar graphs (lines 85, 120, 121),
+AI Disclosure: AI was used to figure out how to add number labels to bar graphs (lines 88, 120, 121),
 print specific revenue values to compare (lines 97, 98), and research additional attributes I could
 add to my charts for visual purposes.
 
@@ -75,21 +75,21 @@ print("\nRevenue by region:")
 print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
-# Which region generates the highest sales revenue?
+# Which region had the highest number of sales?
 
-region_totals = df.groupby("region")["revenue"].sum().reset_index()
+region_totals = df.groupby("region")["quantity_sold"].sum().reset_index()
 print(region_totals)
 
 plt.figure(figsize=(10, 5))
-sns.barplot(data=region_totals, x="region", y="revenue", color="#006747", edgecolor="#CFC493")
+sns.barplot(data=region_totals, x="region", y="quantity_sold", color="#006747", edgecolor="#CFC493")
 plt.title("Total Quantity Sold By Regions")
 plt.xlabel("Region")
 plt.ylabel("Quantity Sold")
-plt.bar_label(plt.gca().containers[0], fmt="%.2f", padding=3)
+plt.bar_label(plt.gca().containers[0], fmt="%.0f", padding=3)
 plt.tight_layout()
-plt.savefig("data/region_totals.png", dpi=150)
+plt.savefig("data/region_totals.png", dpi=150, bbox_inches="tight")
 plt.show()
-# The South region generated the most revenue for the business, with $620,077.10.
+# The South region had the highest number of sales for the business, with 5,312.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # Which months, if any, did other customer segments surpass Corporate in total revenue?
@@ -105,9 +105,9 @@ plt.xlabel("Order Month")
 plt.ylabel("Revenue ($)")
 plt.legend(title="Customer Segment")
 plt.tight_layout()
-plt.savefig("data/monthly_revenues.png", dpi=150)
+plt.savefig("data/monthly_revenues.png", dpi=150, bbox_inches="tight")
 plt.show()
-# The Consumer segment had more total revenue than the Corporate segment only for the month of February.
+# The Consumer segment ($65,128.45) had more total revenue than the Corporate segment ($51,710.42) only for the month of February.
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # Which customer segment generates the highest overall revenue across product categories?
@@ -125,7 +125,7 @@ plt.xlabel("Product Category")
 plt.ylabel("Revenue ($)")
 plt.legend(title="Customer Segment")
 plt.tight_layout()
-plt.savefig("categories.png", dpi=150)
+plt.savefig("categories.png", dpi=150, bbox_inches="tight")
 plt.show()
 # Corporate leads in 7 out of 8 categories, while Consumer only leads in the "Toys" category.
 
