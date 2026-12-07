@@ -117,7 +117,7 @@ filter = category_totals[category_totals["customer_segment"].isin(["Consumer", "
 print(filter)
 
 plt.figure(figsize=(10, 5))
-sns.barplot(data=filter, x="product_category", y="revenue", hue="customer_segment", color="#006747", edgecolor="#CFC493")
+sns.barplot(data=filter, x="revenue", y="product_category", hue="customer_segment", color="#006747", edgecolor="#CFC493")
 for container in plt.gca().containers:
     plt.gca().bar_label(container, fmt="%.2f", padding=3)
 plt.title("Product Category Revenues Across All Customer Segments")
