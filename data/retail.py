@@ -4,7 +4,7 @@ Author: Jose Bautista-Chavez
 Date:   12/6/2026
 
 Business Questions:
-  1. Which region generates the highest sales?
+  1. Which region generates the highest number of sales?
   2. Which months, if any, did other customer segments surpass Corporate in total revenue?
   3. Which customer segment generates the highest overall revenue among product categories?
 
