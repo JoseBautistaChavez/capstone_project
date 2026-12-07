@@ -87,7 +87,7 @@ plt.xlabel("Region")
 plt.ylabel("Quantity Sold")
 plt.bar_label(plt.gca().containers[0], fmt="%.0f", padding=3)
 plt.tight_layout()
-plt.savefig("data/region_totals.png", dpi=150, bbox_inches="tight")
+plt.savefig("charts/region_totals.png", dpi=150, bbox_inches="tight")
 plt.show()
 # The South region had the highest number of sales for the business, with 5,312.
 
@@ -105,7 +105,7 @@ plt.xlabel("Order Month")
 plt.ylabel("Revenue ($)")
 plt.legend(title="Customer Segment")
 plt.tight_layout()
-plt.savefig("data/monthly_revenues.png", dpi=150, bbox_inches="tight")
+plt.savefig("charts/monthly_revenues.png", dpi=150, bbox_inches="tight")
 plt.show()
 # The Consumer segment ($65,128.45) had more total revenue than the Corporate segment ($58,621.53) only for the month of February.
 
@@ -125,7 +125,7 @@ plt.xlabel("Product Category")
 plt.ylabel("Revenue ($)")
 plt.legend(title="Customer Segment")
 plt.tight_layout()
-plt.savefig("categories.png", dpi=150, bbox_inches="tight")
+plt.savefig("charts/categories.png", dpi=150, bbox_inches="tight")
 plt.show()
 # Corporate leads in 7 out of 8 categories, while Consumer only leads in the "Toys" category.
 
